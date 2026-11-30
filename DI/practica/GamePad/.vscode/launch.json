@@ -8,6 +8,7 @@
             "mainClass": "App",
             "projectName": "GamePad_56d158c8",
             "vmArgs": [
+                "-Djava.library.path=C:\\Java\\javafx-sdk-27.0.1.1\\bin",
                 "--enable-native-access=javafx.media",
                 "--enable-native-access=javafx.graphics",
                 "--module-path",
@@ -22,6 +23,7 @@
             "request": "launch",
             "mainClass": "reproductorVideo",
             "vmArgs": [
+                "-Djava.library.path=C:\\Java\\javafx-sdk-27.0.1.1\\bin",
                 "--enable-native-access=javafx.media",
                 "--enable-native-access=javafx.graphics",
                 "--module-path C:\\Java\\javafx-sdk-27.0.1.1\\lib",
