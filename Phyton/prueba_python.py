@@ -47,7 +47,8 @@ print("\n---FUNCIONES---\n")
 
 def f(x):
     return 2*x
-y=f(3), print(y)
+y=f(3)
+print(y)
 
 def di_hola(nombre):
     print("Hola", nombre)
@@ -55,7 +56,7 @@ di_hola("Juan")
 
 def resta(a, b):
     return a-b
-print(resta(5, 3))
+print(resta(5, 4))
 
 def suma(a, b, c=0):
     return a+b+c

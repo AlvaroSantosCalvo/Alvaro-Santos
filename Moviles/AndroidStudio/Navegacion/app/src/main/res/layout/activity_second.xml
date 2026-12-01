@@ -20,12 +20,26 @@
         android:id="@+id/textoSecond"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="#D18181"
-        android:backgroundTint="#D37575"
-        android:text="TextView"
+        android:minWidth="92dp"
+        android:minHeight="52dp"
+        android:gravity="center"
+        android:background="#B14040"
+        android:backgroundTint="#D5C6C6"
+        android:text="@string/textview"
+        android:textSize="20sp"
         app:layout_constraintBottom_toBottomOf="@id/btn_volver"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/btn_nombre"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/btn_nombre"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textoSecond" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

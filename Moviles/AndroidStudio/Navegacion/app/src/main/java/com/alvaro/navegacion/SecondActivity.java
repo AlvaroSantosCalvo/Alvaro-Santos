@@ -15,11 +15,16 @@ public class SecondActivity extends AppCompatActivity {
         setContentView(R.layout.activity_second);
 
 		//Para recuperar parámetros
-        String parametroString = getIntent().getStringExtra("nombre");
+        String parametroString = getIntent().getStringExtra("texto");
 		//int parametroInt = getIntent().getIntExtra("nombre_parametro");
 
         TextView texto_second = findViewById(R.id.textoSecond);
-        //texto_second.setText(parametroString);
+        texto_second.setText(parametroString);
+
+        Button btn_nombre = findViewById(R.id.btn_nombre);
+        btn_nombre.setOnClickListener(view -> {
+            texto_second.setText("Pepe");
+        });
 
         Button buttonBack = findViewById(R.id.btn_volver);
         buttonBack.setOnClickListener(new View.OnClickListener() {

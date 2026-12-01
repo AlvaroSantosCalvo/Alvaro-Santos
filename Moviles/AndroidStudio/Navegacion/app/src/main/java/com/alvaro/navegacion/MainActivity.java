@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
                 // Crear un Intent para navegar a SecondActivity
                 Intent intent = new Intent(MainActivity.this, SecondActivity.class);
                 //para pasar parámetros
-                intent.putExtra("nombre", texto_main.getText());
+                intent.putExtra("texto", texto_main.getText().toString());
 
                 startActivity(intent);
             }

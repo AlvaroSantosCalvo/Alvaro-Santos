@@ -2,4 +2,7 @@
     <string name="app_name">Navegacion</string>
     <string name="enviar">Enviar</string>
     <string name="volver">Volver</string>
+    <string name="escribe">Escribe</string>
+    <string name="textview">TextView</string>
+    <string name="btn_nombre">Nombre</string>
 </resources>
