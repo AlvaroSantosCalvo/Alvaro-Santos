@@ -1,46 +1,51 @@
 import java.io.File;
-import java.awt.BorderLayout;
-import java.awt.Button;
 import java.lang.Exception;
+import java.awt.BorderLayout;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
-import javax.swing.plaf.BorderUIResource;
-
-import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.embed.swing.JFXPanel;
 import javafx.scene.Scene;
-import javafx.scene.control.Label;
 import javafx.scene.layout.StackPane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.scene.media.MediaView;
-import javafx.stage.Stage;
-
 
 public class App {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws Exception {
+
         SwingUtilities.invokeLater(() -> {
-            JFrame ventana = new JFrame();
-            ventana.setSize(800,600);
+            JFrame ventana = new JFrame("Super Mario");
+            ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            ventana.setSize(800, 600);
             ventana.setLayout(new BorderLayout());
             JPanel padIzda = new JPanel();
             JFXPanel fxPanel = new JFXPanel();
 
             ventana.add(padIzda, BorderLayout.EAST);
             ventana.add(fxPanel, BorderLayout.CENTER);
+            ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
 
-        });
+            Platform.runLater(() -> {
+                String rutaArchivo = new File("src\\mario.mp4").toURI().toString();
+                Media video = new Media(rutaArchivo);
+                MediaPlayer reproductor = new MediaPlayer(video);
+                MediaView vista = new MediaView(reproductor);
 
-        Platform.runLater(() -> {
-            Button fxButton = new Button("Botón de JavaFX");
-            StackPane root = new StackPane(fxButton);
-            fxPanel.setScene(new Scene(root));
-        });
+                vista.setFitWidth(640);
+                vista.setFitHeight(480);
+                vista.setPreserveRatio(true);
 
+                StackPane root = new StackPane(vista);
+                Scene escena = new Scene(root, 640, 480);
+
+                fxPanel.setScene(escena);
+                reproductor.play();
+
+            });
+        });
     }
-
 }

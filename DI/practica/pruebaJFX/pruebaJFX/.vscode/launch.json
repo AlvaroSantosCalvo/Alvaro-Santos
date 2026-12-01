@@ -12,7 +12,7 @@
                 "--add-modules",
                 "javafx.controls,javafx.fxml,javafx.media,javafx.swing",
                 "--enable-native-access=javafx.graphics",
-                "--enable-native-access=javafx.media",                
+                "--enable-native-access=javafx.media"
             ]
         }
     ]
