@@ -23,7 +23,7 @@ public class pantalla extends JPanel {
         add(panelJavaFX, BorderLayout.CENTER);
 
         Platform.runLater(() -> {
-            File archivoVideo = new File("images", "mario_compatible.mp4");
+            File archivoVideo = new File("images", "mario.mp4");
             if (!archivoVideo.isFile()) {
                 throw new IllegalStateException("No se encuentra el video: " + archivoVideo.getAbsolutePath());
             }

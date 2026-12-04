@@ -52,13 +52,13 @@ public class App {
         titulo.add(nombre);
 
         padBotones padIzq = new padBotones();
-        pantalla pantallaJuego = new pantalla();
+        pantalla pantallaInicio = new pantalla();
         padBotones padDer = new padBotones();
         controlBotones botonesCtl = new controlBotones();
 
         ventana.add(titulo, BorderLayout.NORTH);
         ventana.add(padIzq, BorderLayout.WEST);
-        ventana.add(pantallaJuego, BorderLayout.CENTER);
+        ventana.add(pantallaInicio, BorderLayout.CENTER);
         ventana.add(padDer, BorderLayout.EAST);
         ventana.add(botonesCtl, BorderLayout.SOUTH);
 

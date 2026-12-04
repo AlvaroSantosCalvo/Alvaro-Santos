@@ -1,7 +1,10 @@
 import java.io.File;
 import java.lang.Exception;
 import java.awt.BorderLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
+import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
@@ -22,10 +25,19 @@ public class App {
             ventana.setSize(800, 600);
             ventana.setLayout(new BorderLayout());
             JPanel padIzda = new JPanel();
+            JPanel playControls = new JPanel();
             JFXPanel fxPanel = new JFXPanel();
+
+            // Botones control del juego
+            JButton playGame = new JButton("PLAY");
+            JButton pauseGame = new JButton("PAUSE");
+
+            playControls.add(playGame);
+            playControls.add(pauseGame);
 
             ventana.add(padIzda, BorderLayout.EAST);
             ventana.add(fxPanel, BorderLayout.CENTER);
+            ventana.add(playControls, BorderLayout.SOUTH);
             ventana.setLocationRelativeTo(null);
             ventana.setVisible(true);
 
@@ -34,6 +46,9 @@ public class App {
                 Media video = new Media(rutaArchivo);
                 MediaPlayer reproductor = new MediaPlayer(video);
                 MediaView vista = new MediaView(reproductor);
+
+                // Para que el video se reproduzca en bucle
+                reproductor.setCycleCount(MediaPlayer.INDEFINITE);
 
                 vista.setFitWidth(640);
                 vista.setFitHeight(480);
@@ -44,6 +59,21 @@ public class App {
 
                 fxPanel.setScene(escena);
                 reproductor.play();
+
+                // Listeners de Swing para los botones play y pause
+                SwingUtilities.invokeLater(() -> {
+                    playGame.addActionListener(new ActionListener() {
+                        public void actionPerformed(ActionEvent e) {
+                            //reproductor.stop(); // Para reiniciar el video
+                            reproductor.play();
+                        } 
+                    });
+                    pauseGame.addActionListener(new ActionListener() {
+                        public void actionPerformed(ActionEvent e) {
+                            reproductor.pause();
+                        }                        
+                    });
+                });
 
             });
         });
