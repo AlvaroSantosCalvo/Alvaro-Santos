@@ -24,15 +24,15 @@ public class pantalla extends JPanel {
 
         Platform.runLater(() -> {
             File archivoVideo = new File("images", "mario.mp4");
-            if (!archivoVideo.isFile()) {
+            /* if (!archivoVideo.isFile()) {
                 throw new IllegalStateException("No se encuentra el video: " + archivoVideo.getAbsolutePath());
-            }
+            } */
 
             Media video = new Media(archivoVideo.toURI().toString());
-            video.setOnError(() -> System.err.println("Error al cargar el video: " + video.getError()));
+            //video.setOnError(() -> System.err.println("Error al cargar el video: " + video.getError()));
 
             reproductor = new MediaPlayer(video);
-            reproductor.setOnError(() -> System.err.println("Error al reproducir el video: " + reproductor.getError()));
+            //reproductor.setOnError(() -> System.err.println("Error al reproducir el video: " + reproductor.getError()));
 
             MediaView vista = new MediaView(reproductor);
             vista.setPreserveRatio(true);
