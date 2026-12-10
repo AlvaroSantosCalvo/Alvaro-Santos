@@ -1,4 +1,4 @@
-package MaxMin;
+package EjerciciosHilosCorregidos.Ejercicio2;
 
 public class HiloMaxMin extends Thread {
     
