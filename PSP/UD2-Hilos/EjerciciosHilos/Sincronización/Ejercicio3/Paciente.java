@@ -13,7 +13,8 @@ public class Paciente extends Thread {
 
     @Override
     public void run() {
-        System.out.println("Entrando en urgencias..." + this.nombre + " con un problema " + this.prioridad + "");
+        System.out.println("Entrando en urgencias.... " + this.nombre + " con un problema " + this.prioridad);
         this.medico.atender(this.prioridad);
+        System.out.println("Saliendo de urgencias.... " + this.nombre + " curado");
     }
 }
