@@ -1,4 +1,4 @@
-package Ejercicio2;
+package Ejercicio_Huevera;
 
 public class Main {
     public static void main(String[] args) {

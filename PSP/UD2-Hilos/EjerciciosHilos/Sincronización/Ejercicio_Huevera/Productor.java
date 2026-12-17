@@ -1,4 +1,4 @@
-package Ejercicio2;
+package Ejercicio_Huevera;
 
 public class Productor extends Thread {
     private final Huevera huevera;
